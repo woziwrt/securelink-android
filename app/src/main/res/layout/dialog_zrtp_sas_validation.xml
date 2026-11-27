@@ -18,12 +18,15 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/header"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@{viewModel.cacheMismatch ? @drawable/shape_zrtp_dialog_warning_header_background : @drawable/shape_zrtp_dialog_header_background, default=@drawable/shape_zrtp_dialog_header_background}"
             app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintWidth_max="@dimen/dialog_max_width"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/body">
+            app:layout_constraintBottom_toTopOf="@id/body"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <ImageView
                 android:id="@+id/header_icon"
@@ -72,11 +75,14 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/body"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@{viewModel.cacheMismatch ? @drawable/shape_zrtp_dialog_warning_background : @drawable/shape_zrtp_dialog_background, default=@drawable/shape_zrtp_dialog_background}"
+            app:layout_constraintWidth_max="@dimen/dialog_max_width"
             app:layout_constraintTop_toBottomOf="@id/header"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/default_text_style"
@@ -230,6 +236,29 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- SecureLink: a changed key looks exactly like a man-in-the-middle through a compromised server,
+                 so when the other side has "a new device" the first and most prominent choice is to end the call -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:onClick="@{() -> viewModel.endCall()}"
+                style="@style/primary_button_label_style"
+                android:id="@+id/end_call"
+                android:visibility="@{viewModel.cacheMismatch ? View.VISIBLE : View.GONE, default=gone}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="18dp"
+                android:paddingBottom="@dimen/primary_secondary_buttons_label_padding"
+                android:paddingTop="@dimen/primary_secondary_buttons_label_padding"
+                android:gravity="center"
+                android:background="@drawable/squircle_red_button_background"
+                android:text="@string/securelink_sas_end_call"
+                android:textSize="13sp"
+                android:maxLines="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/local_code_value"/>
+
             <!-- SecureLink: one security word for both sides, "It matches" / "No match" – no four-letter guessing game (as iOS) -->
             <androidx.appcompat.widget.AppCompatTextView
                 android:onClick="@{() -> viewModel.matches()}"
@@ -239,7 +268,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="12dp"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="12dp"
+                app:layout_goneMarginTop="18dp"
+                app:layout_goneMarginEnd="16dp"
                 android:layout_marginBottom="15dp"
                 android:paddingBottom="@dimen/primary_secondary_buttons_label_padding"
                 android:paddingTop="@dimen/primary_secondary_buttons_label_padding"
@@ -250,18 +281,20 @@
                 android:maxLines="1"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/nothing_matches"
-                app:layout_constraintTop_toBottomOf="@id/local_code_value"
+                app:layout_constraintTop_toBottomOf="@id/end_call"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:onClick="@{() -> viewModel.notFound()}"
                 style="@style/default_text_style_600"
                 android:id="@+id/nothing_matches"
+                android:visibility="@{viewModel.cacheMismatch ? View.GONE : View.VISIBLE}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingStart="15dp"
                 android:paddingEnd="15dp"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="12dp"
+                app:layout_goneMarginTop="18dp"
                 android:layout_marginBottom="15dp"
                 android:layout_marginEnd="16dp"
                 android:paddingBottom="@dimen/primary_secondary_buttons_label_padding"
@@ -276,7 +309,7 @@
                 app:layout_constraintWidth_max="@dimen/button_max_width"
                 app:layout_constrainedWidth="true"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/local_code_value"
+                app:layout_constraintTop_toBottomOf="@id/end_call"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>

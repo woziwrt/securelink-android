@@ -1074,7 +1074,8 @@
     <string name="securelink_landing_nothing_else">There is nothing else to set up.</string>
     <string name="securelink_landing_have_qr">I have a QR code from my administrator</string>
     <string name="securelink_sas_message">Read the security word to each other. It must be the same on both phones.</string>
-    <string name="securelink_sas_message_new_device">The other person has a new device. Read the security word to each other and confirm that it matches.</string>
+    <string name="securelink_sas_message_new_device">If the other person did not change their phone, end the call – someone may be listening in. Otherwise read the security word to each other and confirm that it matches.</string>
+    <string name="securelink_sas_end_call">End call</string>
     <string name="securelink_sas_it_matches">It matches</string>
     <string name="securelink_wiped_title">This phone was wiped</string>
     <string name="securelink_wiped_message">The administrator of the circle %1$s wiped this phone: the account, its conversations and contacts have been deleted from it. To sign in again, ask the administrator for an invitation.</string>

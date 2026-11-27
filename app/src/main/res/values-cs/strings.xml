@@ -945,7 +945,8 @@
     <string name="securelink_landing_nothing_else">Nic dalšího nastavovat nemusíte.</string>
     <string name="securelink_landing_have_qr">Mám QR kód od správce</string>
     <string name="securelink_sas_message">Řekněte si navzájem bezpečnostní slovo. Musí být na obou telefonech stejné.</string>
-    <string name="securelink_sas_message_new_device">Druhá strana má nové zařízení. Řekněte si navzájem bezpečnostní slovo a potvrďte, že souhlasí.</string>
+    <string name="securelink_sas_message_new_device">Pokud druhá strana telefon neměnila, hovor ukončete – může ho někdo odposlouchávat. Jinak si řekněte bezpečnostní slovo a potvrďte, že souhlasí.</string>
+    <string name="securelink_sas_end_call">Ukončit hovor</string>
     <string name="securelink_sas_it_matches">Souhlasí</string>
     <string name="securelink_wiped_title">Tento telefon byl vymazán</string>
     <string name="securelink_wiped_message">Správce okruhu %1$s tento telefon vymazal: účet, jeho konverzace a kontakty z něj byly smazány. Pro nové přihlášení požádejte správce o pozvánku.</string>

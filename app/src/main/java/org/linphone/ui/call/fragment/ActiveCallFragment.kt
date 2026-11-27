@@ -481,6 +481,14 @@ class ActiveCallFragment : GenericCallFragment() {
             }
         }
 
+        model.endCallEvent.observe(viewLifecycleOwner) { event ->
+            event.consume {
+                dialog.dismiss()
+                callViewModel.isZrtpDialogVisible = false
+                callViewModel.hangUp()
+            }
+        }
+
         dialog.show()
         zrtpSasDialog = dialog
         callViewModel.isZrtpDialogVisible = true

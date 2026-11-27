@@ -5,7 +5,7 @@
         <shape android:shape="rectangle">
             <corners android:bottomLeftRadius="15dp" android:bottomRightRadius="15dp" />
             <solid
-                android:color="@color/orange_warning_600"/>
+                android:color="@color/red_danger_600"/>
         </shape>
     </item>
     <item android:bottom="2dp">

@@ -48,6 +48,8 @@ class ZrtpSasConfirmationDialogModel
 
     val matchesEvent = MutableLiveData<Event<Boolean>>()
 
+    val endCallEvent = MutableLiveData<Event<Boolean>>()
+
     init {
         localToken.value = authTokenToRead
         letters1.value = authTokensToListen[0]
@@ -66,6 +68,13 @@ class ZrtpSasConfirmationDialogModel
     fun matches() {
         Log.i("$TAG User confirmed that the security word matches")
         matchesEvent.value = Event(true)
+    }
+
+    // SecureLink: "new device" warning – ending the call is the first choice offered
+    @UiThread
+    fun endCall() {
+        Log.w("$TAG User ended the call from the new device (cache mismatch) warning")
+        endCallEvent.value = Event(true)
     }
 
     @UiThread
