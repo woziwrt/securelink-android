@@ -1065,4 +1065,34 @@
     <string name="securelink_pin_same">Nouzový PIN musí být jiný než běžný</string>
     <string name="securelink_pin_off_title">Vypnout zámek PINem</string>
     <string name="securelink_pin_off_button">Vypnout</string>
+    <!-- SecureLink 1.3: další zařízení (počítač) téhož účtu, potvrzené tímto telefonem -->
+    <string name="securelink_link_title">Přidat počítač k vašemu účtu?</string>
+    <string name="securelink_link_computer">Počítač: %1$s (%2$s)</string>
+    <string name="securelink_link_circle">Okruh: %1$s</string>
+    <string name="securelink_link_warning">Potvrďte jen počítač, který máte právě před sebou. Uvidí všechny vaše zprávy a hovory.</string>
+    <string name="securelink_link_add">Přidat</string>
+    <string name="securelink_link_decline">Odmítnout</string>
+    <string name="securelink_link_added_toast">Počítač je přidaný – za chvíli se sám přihlásí</string>
+    <string name="securelink_link_declined_toast">Odmítnuto – počítač nebyl přidán</string>
+    <string name="securelink_link_failed_toast">Server neodpověděl, zkuste to prosím znovu</string>
+    <string name="securelink_link_expired_toast">Tento kód už neplatí. Zobrazte na počítači nový.</string>
+    <string name="securelink_link_no_account_toast">Tento telefon není přihlášený v okruhu, ke kterému se počítač chce připojit</string>
+    <string name="securelink_link_invalid_toast">Tohle není kód SecureLink pro propojení počítače</string>
+    <string name="securelink_link_scan_title">Naskenujte QR kód z obrazovky počítače</string>
+    <string name="securelink_link_camera_denied_toast">Ke skenování kódu potřebuje SecureLink fotoaparát</string>
+    <string name="securelink_platform_computer">Počítač</string>
+    <string name="securelink_platform_unknown">Zařízení</string>
+    <string name="securelink_devices_title">Propojená zařízení</string>
+    <string name="securelink_devices_subtitle">Počítače a telefony přihlášené k vašemu účtu</string>
+    <string name="securelink_devices_hint">Každé zařízení vašeho účtu vidí všechny vaše zprávy a hovory. Pokud některé nepoznáváte, odhlaste všechna ostatní zařízení.</string>
+    <string name="securelink_devices_loading">Načítám…</string>
+    <string name="securelink_devices_failed">Server neodpověděl</string>
+    <string name="securelink_devices_none">Žádné přihlášené zařízení</string>
+    <string name="securelink_devices_app_version">verze %1$s</string>
+    <string name="securelink_devices_last_seen">naposledy %1$s</string>
+    <string name="securelink_devices_link_computer">Propojit počítač</string>
+    <string name="securelink_devices_logout_others">Odhlásit všechna ostatní zařízení</string>
+    <string name="securelink_devices_logout_message">Všechna ostatní zařízení vašeho účtu – počítače i jiné telefony – se hned odhlásí. Každý počítač bude potřeba znovu propojit tímto telefonem. Tento telefon zůstane přihlášený.</string>
+    <string name="securelink_devices_logout_confirm">Odhlásit</string>
+    <string name="securelink_devices_logout_done_toast">Všechna ostatní zařízení jsou odhlášená</string>
 </resources>

@@ -405,6 +405,45 @@
                                 android:textColor="?attr/color_main2_600" />
                         </LinearLayout>
 
+                        <!-- SecureLink 1.3: computers (and phones) signed in to this account – link one, sign out the others -->
+                        <ImageView
+                            android:id="@+id/linked_devices_icon"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="16dp"
+                            android:src="@drawable/desktop"
+                            android:contentDescription="@null"
+                            app:tint="?attr/color_main1_500"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="@id/linked_devices" />
+
+                        <LinearLayout
+                            android:id="@+id/linked_devices"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="16dp"
+                            android:orientation="vertical"
+                            app:layout_constraintTop_toBottomOf="@id/pin_lock"
+                            app:layout_constraintStart_toEndOf="@id/linked_devices_icon"
+                            app:layout_constraintEnd_toEndOf="parent">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                style="@style/header_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/securelink_devices_title"/>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                style="@style/default_text_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/securelink_devices_subtitle"
+                                android:textSize="14sp"
+                                android:textColor="?attr/color_main2_600" />
+                        </LinearLayout>
+
                         <!-- SecureLink: what protects calls, messages and the connection, in one place (Petr 2. 11. 2026) -->
                         <ImageView
                             android:id="@+id/encryption_icon"
@@ -425,7 +464,7 @@
                             android:layout_marginEnd="16dp"
                             android:layout_marginTop="16dp"
                             android:orientation="vertical"
-                            app:layout_constraintTop_toBottomOf="@id/pin_lock"
+                            app:layout_constraintTop_toBottomOf="@id/linked_devices"
                             app:layout_constraintStart_toEndOf="@id/encryption_icon"
                             app:layout_constraintEnd_toEndOf="parent">
 

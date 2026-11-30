@@ -120,7 +120,24 @@
                 <data android:scheme="securelink-config" />
             </intent-filter>
 
+            <!-- SecureLink 1.3: a computer's pairing code (securelink-link://<server>/l/<id>), opened from another QR app -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="securelink-link" />
+            </intent-filter>
+
         </activity>
+
+        <!-- SecureLink 1.3: Linked devices and the scanner for a computer's pairing code -->
+        <activity
+            android:name=".ui.main.devices.LinkedDevicesActivity"
+            android:resizeableActivity="true" />
+
+        <activity
+            android:name=".ui.main.devices.LinkScannerActivity"
+            android:resizeableActivity="true" />
 
         <activity
             android:name=".ui.welcome.WelcomeActivity"

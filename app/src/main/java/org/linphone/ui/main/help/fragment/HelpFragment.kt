@@ -99,6 +99,11 @@ class HelpFragment : GenericMainFragment() {
             org.linphone.utils.SecureLinkPinSetup.show(requireActivity()) { pinState() }
         }
 
+        // SecureLink 1.3: Linked devices – the account's other devices, link a computer, sign out the others
+        binding.root.findViewById<View>(R.id.linked_devices).setOnClickListener {
+            startActivity(Intent(requireContext(), org.linphone.ui.main.devices.LinkedDevicesActivity::class.java))
+        }
+
         binding.setLicensesClickListener {
             // GPLv3: the source of this app is public
             openUrlInBrowser(getString(R.string.securelink_source_url))

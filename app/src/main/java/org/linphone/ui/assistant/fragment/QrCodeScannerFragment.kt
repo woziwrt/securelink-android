@@ -39,6 +39,7 @@ import org.linphone.databinding.AssistantQrCodeScannerFragmentBinding
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.GenericFragment
 import org.linphone.ui.assistant.viewmodel.QrCodeViewModel
+import org.linphone.ui.main.devices.LinkConfirmation
 import org.linphone.ui.sso.SingleSignOnActivity
 
 @UiThread
@@ -91,6 +92,15 @@ class QrCodeScannerFragment : GenericFragment() {
                     requireActivity().finish()
                 } else {
                     goBack()
+                }
+            }
+        }
+
+        // SecureLink 1.3: a computer's pairing code – "Add a computer to your account?", then back
+        viewModel.pairingLinkEvent.observe(viewLifecycleOwner) {
+            it.consume { link ->
+                LinkConfirmation.start(requireActivity() as GenericActivity, link) {
+                    if (isAdded) goBack()
                 }
             }
         }

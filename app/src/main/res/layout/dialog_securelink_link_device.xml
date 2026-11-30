@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecureLink 1.3: "Add a computer to your account?" – shows what asks to be added; only "Add" approves it -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/dialog_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="2dp"
+        android:src="@drawable/shape_dialog_background"
+        android:contentDescription="@null"
+        app:layout_constraintWidth_max="@dimen/dialog_max_width"
+        app:layout_constraintBottom_toBottomOf="@id/anchor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/title" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/section_header_style"
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:paddingTop="@dimen/dialog_top_bottom_margin"
+        android:text="@string/securelink_link_title"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@id/computer"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/default_text_style_600"
+        android:id="@+id/computer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="12dp"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@id/circle"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintTop_toBottomOf="@id/title" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/default_text_style"
+        android:id="@+id/circle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/warning"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintTop_toBottomOf="@id/computer" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/default_text_style_600"
+        android:id="@+id/warning"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/securelink_link_warning"
+        android:textColor="?attr/color_danger_500"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/decline"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintTop_toBottomOf="@id/circle" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/primary_dialog_button_label_style"
+        android:id="@+id/add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:text="@string/securelink_link_add"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintHorizontal_bias="1"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toStartOf="@id/decline"
+        app:layout_constraintTop_toTopOf="@id/decline"
+        app:layout_constraintBottom_toBottomOf="@id/decline"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/secondary_dialog_button_label_style"
+        android:id="@+id/decline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:text="@string/securelink_link_decline"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintStart_toEndOf="@id/add"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintTop_toBottomOf="@id/warning"
+        app:layout_constraintBottom_toTopOf="@id/anchor"/>
+
+    <View
+        android:id="@+id/anchor"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dialog_top_bottom_margin"
+        app:layout_constraintTop_toBottomOf="@id/decline"
+        app:layout_constraintStart_toStartOf="@id/dialog_background"
+        app:layout_constraintEnd_toEndOf="@id/dialog_background"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

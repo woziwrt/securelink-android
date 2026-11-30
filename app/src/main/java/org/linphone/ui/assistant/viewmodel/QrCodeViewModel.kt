@@ -36,6 +36,7 @@ import org.linphone.core.GlobalState
 import org.linphone.utils.LinphoneUtils
 import org.linphone.utils.SecureLinkAccounts
 import org.linphone.utils.SecureLinkAdmin
+import org.linphone.utils.SecureLinkDevices
 
 class QrCodeViewModel
     @UiThread
@@ -47,6 +48,9 @@ class QrCodeViewModel
     val remoteProvisioningSuccessfulEvent = MutableLiveData<Event<Boolean>>()
 
     val onErrorEvent = MutableLiveData<Event<Boolean>>()
+
+    // SecureLink 1.3: a computer's pairing code – the scanner screen asks the user (LinkConfirmation)
+    val pairingLinkEvent = MutableLiveData<Event<String>>()
 
     private val coreListener = object : CoreListenerStub() {
         @WorkerThread
@@ -76,9 +80,14 @@ class QrCodeViewModel
 
         @WorkerThread
         override fun onQrcodeFound(core: Core, result: String?) {
-            Log.i("$TAG QR Code found: [$result]")
+            // SecureLink: a pairing code's id is a secret for 10 minutes – never in the log
+            Log.i("$TAG QR Code found: [${if (SecureLinkDevices.isLink(result)) "${SecureLinkDevices.SCHEME}:…" else result}]")
             if (result == null) {
                 showRedToast(R.string.assistant_qr_code_invalid_toast, R.drawable.warning_circle)
+            } else if (SecureLinkDevices.isLink(result)) {
+                // SecureLink 1.3: a computer asks to join an account of this phone – not a sign-in of this phone
+                core.isQrcodeVideoPreviewEnabled = false
+                pairingLinkEvent.postValue(Event(result))
             } else {
                 // SecureLink: a personal invitation (https://<install host>/i/<token>, asks for the code sent by SMS) and
                 // the review page (/r/<code>) are web pages, not logins – open them in the browser (as iOS)

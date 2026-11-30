@@ -1193,4 +1193,40 @@
     <string name="securelink_pin_same">The emergency PIN must differ from the normal one</string>
     <string name="securelink_pin_off_title">Switch the PIN lock off</string>
     <string name="securelink_pin_off_button">Switch off</string>
+    <!-- SecureLink 1.3: another device (a computer) of the same account, approved by this phone -->
+    <string name="securelink_link_title">Add a computer to your account?</string>
+    <string name="securelink_link_computer">Computer: %1$s (%2$s)</string>
+    <string name="securelink_link_circle">Circle: %1$s</string>
+    <string name="securelink_link_warning">Confirm only a computer that is right in front of you. It will see all your messages and calls.</string>
+    <string name="securelink_link_add">Add</string>
+    <string name="securelink_link_decline">Decline</string>
+    <string name="securelink_link_added_toast">The computer has been added – it signs in by itself in a moment</string>
+    <string name="securelink_link_declined_toast">Declined – the computer was not added</string>
+    <string name="securelink_link_failed_toast">The server did not answer, please try again</string>
+    <string name="securelink_link_expired_toast">This code is no longer valid. Show a new one on the computer.</string>
+    <string name="securelink_link_no_account_toast">This phone is not signed in to the circle this computer wants to join</string>
+    <string name="securelink_link_invalid_toast">This is not a SecureLink code for linking a computer</string>
+    <string name="securelink_link_scan_title">Scan the QR code shown on the computer</string>
+    <string name="securelink_link_camera_denied_toast">SecureLink needs the camera to scan the code</string>
+    <string name="securelink_platform_computer">Computer</string>
+    <string name="securelink_platform_unknown">Device</string>
+    <string name="securelink_platform_windows" translatable="false">Windows</string>
+    <string name="securelink_platform_mac" translatable="false">Mac</string>
+    <string name="securelink_platform_linux" translatable="false">Linux</string>
+    <string name="securelink_platform_android" translatable="false">Android</string>
+    <string name="securelink_platform_iphone" translatable="false">iPhone</string>
+    <string name="securelink_platform_ipad" translatable="false">iPad</string>
+    <string name="securelink_devices_title">Linked devices</string>
+    <string name="securelink_devices_subtitle">Computers and phones signed in to your account</string>
+    <string name="securelink_devices_hint">Every device of your account sees all your messages and calls. If you do not recognise one, sign out all other devices.</string>
+    <string name="securelink_devices_loading">Loading…</string>
+    <string name="securelink_devices_failed">The server did not answer</string>
+    <string name="securelink_devices_none">No device signed in</string>
+    <string name="securelink_devices_app_version">version %1$s</string>
+    <string name="securelink_devices_last_seen">last seen %1$s</string>
+    <string name="securelink_devices_link_computer">Link a computer</string>
+    <string name="securelink_devices_logout_others">Sign out all other devices</string>
+    <string name="securelink_devices_logout_message">All other devices of your account – computers and other phones – are signed out at once. Each computer will have to be linked again with this phone. This phone stays signed in.</string>
+    <string name="securelink_devices_logout_confirm">Sign out</string>
+    <string name="securelink_devices_logout_done_toast">All other devices have been signed out</string>
 </resources>

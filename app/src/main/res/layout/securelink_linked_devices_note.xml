@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecureLink 1.3: "Loading…", "No device signed in", "The server did not answer" in Linked devices -->
+<androidx.appcompat.widget.AppCompatTextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/default_text_style"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:textSize="14sp"
+    android:textColor="?attr/color_main2_600" />

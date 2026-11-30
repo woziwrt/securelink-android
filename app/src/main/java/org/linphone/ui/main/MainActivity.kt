@@ -90,6 +90,8 @@ import org.linphone.ui.sso.SingleSignOnActivity
 import org.linphone.ui.SecureLinkTerms
 import org.linphone.utils.SecureLinkAccounts
 import org.linphone.utils.SecureLinkAdmin
+import org.linphone.utils.SecureLinkDevices
+import org.linphone.ui.main.devices.LinkConfirmation
 
 @UiThread
 class MainActivity : GenericActivity() {
@@ -850,8 +852,10 @@ class MainActivity : GenericActivity() {
     private fun handleIntent(intent: Intent) {
         val extras = intent.extras
         val hasExtra = extras != null && !extras.isEmpty
+        // SecureLink: a pairing link's id is a secret for 10 minutes – never in the log
+        val data = if (SecureLinkDevices.isLink(intent.dataString)) "${SecureLinkDevices.SCHEME}:…" else intent.data
         Log.i(
-            "$TAG Handling intent action [${intent.action}], type [${intent.type}], data [${intent.data}] and has ${if (hasExtra) "extras" else "no extra"}"
+            "$TAG Handling intent action [${intent.action}], type [${intent.type}], data [$data] and has ${if (hasExtra) "extras" else "no extra"}"
         )
 
         val action = intent.action ?: return
@@ -864,7 +868,10 @@ class MainActivity : GenericActivity() {
             }
             Intent.ACTION_VIEW -> {
                 val uri = intent.data?.toString() ?: ""
-                if (uri.startsWith("securelink-config:")) {
+                if (SecureLinkDevices.isLink(uri)) {
+                    // SecureLink 1.3: a computer asks to join this account – asked on screen, approved only by a tap
+                    LinkConfirmation.start(this, uri)
+                } else if (uri.startsWith("securelink-config:")) {
                     handleConfigIntent(uri)
                 } else {
                     handleCallIntent(intent)

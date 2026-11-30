@@ -484,18 +484,62 @@ object SecureLinkAccounts {
         return if (answer.first == 200) answer.third else null
     }
 
+    /**
+     * SecureLink: any request with the account's own login (HTTP digest SHA-256, as the directory) – pairing another
+     * device (link.php, 1.3) also posts. (HTTP status, body of a 200 answer); never logs the body or the address.
+     */
+    fun requestWithDigest(
+        method: String,
+        link: String,
+        user: String,
+        storedHa1: String,
+        password: String,
+        body: String? = null
+    ): Pair<Int, String> {
+        val url = URL(link)
+        var answer = request(url, method, null, body, "application/json")
+        if (answer.first == 401 && answer.second != null) {
+            val challenge = answer.second.orEmpty()
+            val realm = Regex("realm=\"([^\"]*)\"").find(challenge)?.groupValues?.get(1).orEmpty()
+            val ha1 = storedHa1.ifEmpty { if (password.isEmpty()) "" else SecureLinkAdmin.sha256("$user:$realm:$password") }
+            val cnonce = UUID.randomUUID().toString().replace("-", "")
+            val header = SecureLinkAdmin.digestAuthorization(challenge, user, ha1, url.path, cnonce, method)
+            if (header != null) answer = request(url, method, header, body, "application/json")
+        }
+        return Pair(answer.first, answer.third)
+    }
+
     /** (HTTP status, WWW-Authenticate challenge, body) */
     private fun get(url: URL, authorization: String?): Triple<Int, String?, String> {
+        return request(url, "GET", authorization, null, "text/vcard")
+    }
+
+    /** (HTTP status, WWW-Authenticate challenge, body of a 200 answer) */
+    private fun request(
+        url: URL,
+        method: String,
+        authorization: String?,
+        body: String?,
+        accept: String
+    ): Triple<Int, String?, String> {
         val connection = url.openConnection() as HttpURLConnection
         try {
             if (connection is HttpsURLConnection) connection.sslSocketFactory = tls.socketFactory
             connection.connectTimeout = 30_000
             connection.readTimeout = 30_000
-            connection.setRequestProperty("Accept", "text/vcard")
+            connection.requestMethod = method
+            connection.setRequestProperty("Accept", accept)
             if (authorization != null) connection.setRequestProperty("Authorization", authorization)
+            if (method == "POST") { // an empty POST still says Content-Length: 0
+                val bytes = body.orEmpty().toByteArray()
+                connection.doOutput = true
+                if (body != null) connection.setRequestProperty("Content-Type", "application/json")
+                connection.setFixedLengthStreamingMode(bytes.size)
+                connection.outputStream.use { it.write(bytes) }
+            }
             val code = connection.responseCode
-            val body = if (code == 200) connection.inputStream.bufferedReader().use { it.readText() } else ""
-            return Triple(code, connection.getHeaderField("WWW-Authenticate"), body)
+            val answer = if (code == 200) connection.inputStream.bufferedReader().use { it.readText() } else ""
+            return Triple(code, connection.getHeaderField("WWW-Authenticate"), answer)
         } finally {
             connection.disconnect()
         }
