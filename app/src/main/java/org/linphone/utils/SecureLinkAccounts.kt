@@ -19,6 +19,7 @@ import javax.net.ssl.TrustManagerFactory
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.LinphoneApplication.Companion.corePreferences
 import org.linphone.core.Account
+import org.linphone.core.AuthInfo
 import org.linphone.core.Address
 import org.linphone.core.ChatRoom
 import org.linphone.core.Config
@@ -93,7 +94,7 @@ object SecureLinkAccounts {
     @WorkerThread
     fun wipeIfAsked(core: Core, account: Account, done: (Boolean) -> Unit) {
         val dir = setting(account, "dir_url").ifEmpty { core.config.getString("misc", "contacts-vcard-list", "").orEmpty() }
-        val auth = account.findAuthInfo()
+        val auth = ownAuthInfo(account)
         if (!dir.endsWith("/dir") || auth == null) {
             done(false)
             return
@@ -145,7 +146,7 @@ object SecureLinkAccounts {
     fun wipeAccount(core: Core, account: Account) {
         val directory = setting(account, "dir_url")
         val wasLast = core.accountList.size <= 1
-        val auth = account.findAuthInfo()
+        val auth = ownAuthInfo(account)
         core.removeAccountWithData(account)
         // blocked: no unregister will come to take the credentials along
         if (auth != null) core.removeAuthInfo(auth)
@@ -335,6 +336,24 @@ object SecureLinkAccounts {
     }
 
     /** More than one server: directories are downloaded by the app (liblinphone cannot pick the right password). */
+
+    /**
+     * This circle's own login. findAuthInfo() can return another circle's when the user name is the same on two servers
+     * (test accounts like t-ip11 on n1 and .191): its directory, pairing or deletion request was refused with 401
+     * (as iOS SecureLinkAccounts.ownAuthInfo, 1. 12. 2026).
+     */
+    @WorkerThread
+    fun ownAuthInfo(account: Account): AuthInfo? {
+        val identity = account.params.identityAddress
+        val user = identity?.username.orEmpty()
+        val domain = identity?.domain.orEmpty()
+        if (user.isNotEmpty()) {
+            account.core.authInfoList.firstOrNull { it.username == user && (it.domain == domain || it.realm == domain) }
+                ?.let { return it }
+        }
+        return account.findAuthInfo()
+    }
+
     @WorkerThread
     fun isMultiServer(core: Core): Boolean = core.accountList.size > 1
 
@@ -421,7 +440,7 @@ object SecureLinkAccounts {
         removeOrphanDirectories(core, leaving)
         for (account in core.accountList.filter { it != leaving }) {
             val url = setting(account, "dir_url")
-            val auth = account.findAuthInfo()
+            val auth = ownAuthInfo(account)
             if (url.isEmpty() || auth == null) continue
             val user = auth.username.orEmpty()
             val ha1 = if (auth.algorithm.orEmpty().uppercase() == "SHA-256") auth.ha1.orEmpty() else ""

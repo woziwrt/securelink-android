@@ -320,7 +320,7 @@ object SecureLinkAdmin {
     @WorkerThread
     fun requestDeletion(core: Core, account: Account? = core.defaultAccount, done: (Boolean) -> Unit) {
         val link = setting(core, "request_url", account)
-        val auth = account?.findAuthInfo()
+        val auth = account?.let { SecureLinkAccounts.ownAuthInfo(it) }
         val user = auth?.username.orEmpty()
         if (link.isEmpty() || auth == null || user.isEmpty()) {
             Log.e("$TAG Deletion request: no request_url or no credentials")

@@ -110,7 +110,7 @@ object SecureLinkDevices {
 
     @WorkerThread
     private fun loginOf(account: Account): Login? {
-        val auth = account.findAuthInfo() ?: return null
+        val auth = SecureLinkAccounts.ownAuthInfo(account) ?: return null
         val user = auth.username.orEmpty()
         if (user.isEmpty()) return null
         val ha1 = if (auth.algorithm.orEmpty().uppercase() == "SHA-256") auth.ha1.orEmpty() else ""
@@ -289,7 +289,7 @@ object SecureLinkDevices {
     @WorkerThread
     private fun usePassword(core: Core, identity: String, password: String): Boolean {
         val account = core.accountList.find { it.params.identityAddress?.asStringUriOnly() == identity }
-        val old = account?.findAuthInfo()
+        val old = account?.let { SecureLinkAccounts.ownAuthInfo(it) }
         if (account == null || old == null) {
             Log.e("$TAG The account is gone – the new password has nowhere to go")
             return false
