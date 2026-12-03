@@ -1137,6 +1137,10 @@
     <string name="securelink_lock_prompt_title">Unlock SecureLink</string>
     <string name="securelink_lock_continue">Continue without protection</string>
     <string name="securelink_lock_no_screen_lock">This phone has no screen lock. Without it, anyone who picks it up can read your conversations. Set it in Settings → Security → Screen lock.</string>
+    <plurals name="securelink_attachment_too_big">
+        <item quantity="one">File not attached, it is bigger than %1$d MB: %2$s</item>
+        <item quantity="other">Files not attached, they are bigger than %1$d MB: %2$s</item>
+    </plurals>
     <string name="securelink_attachment_not_cleaned">The file could not be cleaned of location and device data, so it was not attached.</string>
     <string name="securelink_call_unavailable">Unavailable – the phone is off or has no signal</string>
     <string name="securelink_call_not_answered">Not answered</string>

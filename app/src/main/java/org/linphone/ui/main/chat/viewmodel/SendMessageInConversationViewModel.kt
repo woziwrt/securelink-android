@@ -69,6 +69,11 @@ class SendMessageInConversationViewModel
         private const val TAG = "[Send Message In Conversation ViewModel]"
 
         const val MAX_FILES_TO_ATTACH = 12
+
+        // SecureLink: the attachment limit of our servers (installer FILE_MAX_MB, 100 MiB). A bigger file was
+        // attached, then refused by the server and never delivered.
+        const val MAX_FILE_SIZE_MB = 100
+        private const val MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024L * 1024L
     }
 
     val textToSend = MutableLiveData<String>()
@@ -466,7 +471,16 @@ class SendMessageInConversationViewModel
         // not attached (as iOS)
         viewModelScope.launch {
             val cleaned = arrayListOf<String>()
+            val tooBig = arrayListOf<String>()
             for (file in files) {
+                // SecureLink: refuse a file over the server's limit right away, with its name
+                val size = withContext(Dispatchers.IO) { FileUtils.getFileSize(file) }
+                if (size > MAX_FILE_SIZE) {
+                    Log.w("$TAG File [$file] is $size bytes, over the $MAX_FILE_SIZE_MB MB limit, not attached")
+                    tooBig.add(FileUtils.getNameFromFilePath(file))
+                    withContext(Dispatchers.IO) { FileUtils.deleteFile(file) }
+                    continue
+                }
                 val clean = withContext(Dispatchers.IO) { SecureLinkPrivacy.stripMetadata(file) }
                 if (clean != null) {
                     cleaned.add(clean)
@@ -474,6 +488,17 @@ class SendMessageInConversationViewModel
                     showRedToast(R.string.securelink_attachment_not_cleaned, R.drawable.warning_circle)
                     withContext(Dispatchers.IO) { FileUtils.deleteFile(file) }
                 }
+            }
+            if (tooBig.isNotEmpty()) {
+                showFormattedRedToast(
+                    coreContext.context.resources.getQuantityString(
+                        R.plurals.securelink_attachment_too_big,
+                        tooBig.size,
+                        MAX_FILE_SIZE_MB,
+                        tooBig.joinToString(", ")
+                    ),
+                    R.drawable.warning_circle
+                )
             }
             addCleanAttachments(cleaned)
         }
