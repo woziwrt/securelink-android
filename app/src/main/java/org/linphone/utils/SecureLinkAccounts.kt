@@ -378,7 +378,7 @@ object SecureLinkAccounts {
             .mapNotNull { exactAuthInfo(it)?.clone() }
         core.removeAccountWithData(account)
         if (kept.isEmpty()) return
-        for (delay in listOf(0L, 2000L, 10000L, 60000L)) {
+        for (delay in listOf(0L, 250L, 500L, 1000L, 2000L, 5000L, 10000L, 60000L)) {
             coreContext.postOnCoreThreadDelayed({ c -> restoreLogins(c, kept) }, delay)
         }
     }
