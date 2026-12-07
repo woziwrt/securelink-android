@@ -218,8 +218,10 @@ object SecureLinkAccounts {
         val identity = factory.createAddress(profile.getString("proxy_0", "reg_identity", "").orEmpty())
         val server = factory.createAddress(profile.getString("proxy_0", "reg_proxy", "").orEmpty())
         val username = profile.getString("auth_info_0", "username", null)
-        val password = profile.getString("auth_info_0", "passwd", null)
-        if (identity == null || server == null || username == null || password == null) {
+        val password = profile.getString("auth_info_0", "passwd", null)?.takeIf { it.isNotEmpty() }
+        // another device of the same person (securelink-user device) gets the SHA-256 digest, never the password
+        val ha1 = profile.getString("auth_info_0", "ha1", null)?.takeIf { it.isNotEmpty() }
+        if (identity == null || server == null || username == null || (password == null && ha1 == null)) {
             Log.e("$TAG The profile has an incomplete account")
             return false
         }
@@ -287,7 +289,7 @@ object SecureLinkAccounts {
         same?.let { exactAuthInfo(it) }?.let { core.removeAuthInfo(it) } // the old password goes (this circle's only)
         val realm = profile.getString("auth_info_0", "realm", domain)
         core.addAuthInfo(
-            factory.createAuthInfo(username, null, password, null, realm, domain, profile.getString("auth_info_0", "algorithm", "SHA-256"))
+            factory.createAuthInfo(username, null, password, if (password == null) ha1 else null, realm, domain, profile.getString("auth_info_0", "algorithm", "SHA-256"))
         )
         val account = if (same != null) {
             same.params = params
