@@ -320,7 +320,7 @@ class AccountProfileViewModel
                 core.config.sync()
                 for (list in core.friendsLists) {
                     if (list.type == FriendList.Type.VCard4 || list.type == FriendList.Type.CardDAV) {
-                        core.removeFriendList(list)
+                        org.linphone.utils.SecureLinkAccounts.removeFriendList(core, list)
                     } else {
                         for (friend in list.friends) list.removeFriend(friend)
                     }

@@ -1289,7 +1289,7 @@ class SettingsViewModel
                 for (friend in friends) {
                     list.removeFriend(friend)
                 }
-                core.removeFriendList(list)
+                org.linphone.utils.SecureLinkAccounts.removeFriendList(core, list)
                 Log.i("$TAG Friend list [$NATIVE_ADDRESS_BOOK_FRIEND_LIST] removed")
             }
             showGreenToast(R.string.settings_developer_cleared_native_friends_in_database_toast, R.drawable.trash_simple)

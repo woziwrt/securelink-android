@@ -160,7 +160,7 @@ object SecureLinkAccounts {
             core.config.sync()
             for (list in core.friendsLists) {
                 if (list.type == FriendList.Type.VCard4 || list.type == FriendList.Type.CardDAV) {
-                    core.removeFriendList(list)
+                    removeFriendList(core, list)
                 } else {
                     for (friend in list.friends) list.removeFriend(friend)
                 }
@@ -356,6 +356,21 @@ object SecureLinkAccounts {
         return account.findAuthInfo()
     }
 
+    /**
+     * liblinphone downloads a vCard list holding only a raw pointer to it (FriendList::synchronizeFriendsFromServer): a
+     * list removed while its download ran crashed the app as soon as the server asked for the password (iPhone 11,
+     * 7. 12. 2026: a wiped circle at start; same SDK here). A removed list is kept alive two minutes, long enough for
+     * that download.
+     */
+    private val removedLists = mutableListOf<FriendList>()
+
+    @WorkerThread
+    fun removeFriendList(core: Core, list: FriendList) {
+        removedLists.add(list)
+        core.removeFriendList(list)
+        coreContext.postOnCoreThreadDelayed({ _ -> removedLists.remove(list) }, 120000L)
+    }
+
     /** Only the login of this user name on this server, never liblinphone's guess – for removing one. */
     @WorkerThread
     fun exactAuthInfo(account: Account): AuthInfo? {
@@ -477,7 +492,7 @@ object SecureLinkAccounts {
             for (friend in list.friends) { // the remembered names of its people go too, unless another circle has them
                 friend.address?.username?.takeIf { it !in kept }?.let { core.config.cleanEntry(NAMES_SECTION, it) }
             }
-            core.removeFriendList(list)
+            removeFriendList(core, list)
         }
         coreContext.contactsManager.onDirectoriesRemoved()
     }
@@ -509,7 +524,7 @@ object SecureLinkAccounts {
     @WorkerThread
     private fun fillDirectory(core: Core, url: String, name: String, vcards: String) {
         // a new list each time: the list liblinphone made from the first profile does not let its friends go one by one
-        core.friendsLists.filter { it.uri == url }.forEach { core.removeFriendList(it) }
+        core.friendsLists.filter { it.uri == url }.forEach { removeFriendList(core, it) }
         val list = core.createFriendList()
         list.displayName = name
         list.uri = url
