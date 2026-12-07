@@ -365,7 +365,7 @@ class AccountSettingsViewModel
     fun updateAccountPassword(newPassword: String) {
         coreContext.postOnCoreThread { core ->
             if (::account.isInitialized) {
-                val authInfo = account.findAuthInfo()
+                val authInfo = org.linphone.utils.SecureLinkAccounts.ownAuthInfo(account)
                 if (authInfo != null) {
                     Log.i(
                         "$TAG Updating password for username [${authInfo.username}] using auth info [$authInfo]"

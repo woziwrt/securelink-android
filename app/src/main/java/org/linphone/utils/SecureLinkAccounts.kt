@@ -146,8 +146,8 @@ object SecureLinkAccounts {
     fun wipeAccount(core: Core, account: Account) {
         val directory = setting(account, "dir_url")
         val wasLast = core.accountList.size <= 1
-        val auth = ownAuthInfo(account)
-        core.removeAccountWithData(account)
+        val auth = exactAuthInfo(account)
+        removeAccount(core, account)
         // blocked: no unregister will come to take the credentials along
         if (auth != null) core.removeAuthInfo(auth)
         if (directory.isNotEmpty()) removeDirectories(core, core.friendsLists.filter { it.uri == directory })
@@ -254,8 +254,8 @@ object SecureLinkAccounts {
             // unregister first (removed at once, the server kept the old binding for a year and its push kept ringing
             // this phone), then its credentials and its data go too
             val notRegistered = old.state != RegistrationState.Ok && old.state != RegistrationState.Progress
-            val auth = old.findAuthInfo()
-            core.removeAccountWithData(old)
+            val auth = exactAuthInfo(old)
+            removeAccount(core, old)
             if (notRegistered && auth != null) core.removeAuthInfo(auth) // no unregister will come to remove it
         }
 
@@ -284,7 +284,7 @@ object SecureLinkAccounts {
         }
         copyServerValues(profile, params, domain)
 
-        same?.findAuthInfo()?.let { core.removeAuthInfo(it) } // the old password goes
+        same?.let { exactAuthInfo(it) }?.let { core.removeAuthInfo(it) } // the old password goes (this circle's only)
         val realm = profile.getString("auth_info_0", "realm", domain)
         core.addAuthInfo(
             factory.createAuthInfo(username, null, password, null, realm, domain, profile.getString("auth_info_0", "algorithm", "SHA-256"))
@@ -352,6 +352,52 @@ object SecureLinkAccounts {
                 ?.let { return it }
         }
         return account.findAuthInfo()
+    }
+
+    /** Only the login of this user name on this server, never liblinphone's guess – for removing one. */
+    @WorkerThread
+    fun exactAuthInfo(account: Account): AuthInfo? {
+        val identity = account.params.identityAddress
+        val user = identity?.username.orEmpty()
+        val domain = identity?.domain.orEmpty()
+        if (user.isEmpty()) return null
+        return account.core.authInfoList.firstOrNull { it.username == user && (it.domain == domain || it.realm == domain) }
+    }
+
+    /**
+     * Removes [account] with its data. liblinphone then deletes the account's logins by user name only
+     * (Core::findAuthInfo) and so also the login of another circle with the same user name – that circle asked for a
+     * password at its next registration (desktop, Zenbook, 7. 12. 2026). The other circles' logins are kept aside and
+     * put back once liblinphone is done (it deletes them when the server confirms the unregistration).
+     */
+    @WorkerThread
+    fun removeAccount(core: Core, account: Account) {
+        val removed = account.params.identityAddress?.asStringUriOnly().orEmpty()
+        val kept = core.accountList
+            .filter { it.params.identityAddress?.asStringUriOnly().orEmpty() != removed }
+            .mapNotNull { exactAuthInfo(it)?.clone() }
+        core.removeAccountWithData(account)
+        if (kept.isEmpty()) return
+        for (delay in listOf(0L, 2000L, 10000L, 60000L)) {
+            coreContext.postOnCoreThreadDelayed({ c -> restoreLogins(c, kept) }, delay)
+        }
+    }
+
+    @WorkerThread
+    private fun restoreLogins(core: Core, kept: List<AuthInfo>) {
+        for (login in kept) {
+            // only for a circle still on the phone, and only when its login is gone
+            val owner = core.accountList.any {
+                val identity = it.params.identityAddress
+                identity?.username == login.username && (identity?.domain == login.domain || identity?.domain == login.realm)
+            }
+            val present = core.authInfoList.any {
+                it.username == login.username && it.domain == login.domain && it.realm == login.realm
+            }
+            if (!owner || present) continue
+            Log.w("$TAG The login of [${login.username}@${login.domain}] went with the removed circle – put back")
+            core.addAuthInfo(login)
+        }
     }
 
     @WorkerThread

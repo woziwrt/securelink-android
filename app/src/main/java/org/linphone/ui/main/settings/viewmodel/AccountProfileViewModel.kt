@@ -301,7 +301,8 @@ class AccountProfileViewModel
             Log.w("$TAG Removing account [$identity] and all related data (auth info, conferences, conversations, call logs)")
             val wasLastAccount = core.accountList.size <= 1 // the removal may complete later (unregister first)
             val directory = SecureLinkAccounts.setting(account, "dir_url")
-            core.removeAccountWithData(account)
+            // SecureLink: keeps the other circles' logins (same user name on two servers)
+            SecureLinkAccounts.removeAccount(core, account)
             if (!wasLastAccount && directory.isNotEmpty()) {
                 // SecureLink, two servers: signing out of one company takes its people along, the other stays
                 SecureLinkAccounts.removeDirectories(core, core.friendsLists.filter { it.uri == directory })
