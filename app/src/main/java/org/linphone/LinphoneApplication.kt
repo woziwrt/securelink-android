@@ -93,6 +93,7 @@ class LinphoneApplication : Application(), SingletonImageLoader.Factory {
         }
         if (VFS.isEnabled(context)) {
             VFS.setup(context)
+            org.linphone.utils.SecureLinkFiles.vfsOn = true
         }
 
         val config = Factory.instance().createConfigWithFactory(

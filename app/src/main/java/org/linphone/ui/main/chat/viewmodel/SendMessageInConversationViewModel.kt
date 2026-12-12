@@ -60,6 +60,7 @@ import org.linphone.utils.Event
 import org.linphone.utils.FileUtils
 import org.linphone.utils.LinphoneUtils
 import org.linphone.utils.SecureLinkAccounts
+import org.linphone.utils.SecureLinkFiles
 import org.linphone.utils.SecureLinkPrivacy
 
 class SendMessageInConversationViewModel
@@ -345,6 +346,7 @@ class SendMessageInConversationViewModel
                 stopVoiceRecorder()
                 val content = voiceMessageRecorder.createContent()
                 if (content != null) {
+                    content.filePath?.let { SecureLinkFiles.encryptInPlace(it) }
                     Log.i(
                         "$TAG Voice recording content created, file name is ${content.name} and duration is ${content.fileDuration}"
                     )
@@ -379,6 +381,8 @@ class SendMessageInConversationViewModel
                     content.name = attachment.fileName
                     // Let the file body handler take care of the upload
                     content.filePath = attachment.path
+                    // SecureLink: our copy is kept encrypted like received files; the SDK reads it through the VFS
+                    SecureLinkFiles.encryptInPlace(attachment.path)
 
                     if (isBasicChatRoom && contentAdded) {
                         val fileMessage = chatRoom.createEmptyMessage()

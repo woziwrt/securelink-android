@@ -61,6 +61,7 @@ import org.linphone.utils.FileUtils
 import org.linphone.utils.LinphoneUtils
 import org.linphone.utils.SecureLinkAccounts
 import org.linphone.utils.SecureLinkAdmin
+import org.linphone.utils.SecureLinkFiles
 
 class CoreContext
     @UiThread
@@ -341,6 +342,13 @@ class CoreContext
                 SecureLinkAdmin.enforceEncryptedMessaging(core)
                 SecureLinkAdmin.enforceDisappearing(core)
                 SecureLinkAdmin.pruneCallHistory(core)
+                // SecureLink 1.5: copies of attachments sent before are encrypted once, like received ones
+                val slPrefs = context.getSharedPreferences("securelink", Context.MODE_PRIVATE)
+                if (!slPrefs.getBoolean("sent_files_encrypted", false)) {
+                    SecureLinkFiles.encryptOldSentFiles(core, context.filesDir) { ok ->
+                        if (ok) slPrefs.edit().putBoolean("sent_files_encrypted", true).apply()
+                    }
+                }
                 // SecureLink A3: an account signed out by the administrator does not register any more – ask now
                 // whether it has been switched to "wipe" since
                 core.accountList.filter { !it.params.isRegisterEnabled }.forEach { checkWipe(core, it, "signed out earlier") }
