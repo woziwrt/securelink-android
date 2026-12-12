@@ -114,7 +114,7 @@ android {
         // SecureLink: the version people know (1.2, 1.3 …), as iOS CFBundleShortVersionString – shown in About, in the
         // connection check and by Google Play; "6.2.8" told nobody whether a phone had 1.1 or 1.2 (10. 11. 2026).
         // Raise it with every release. The server reads the full 6.2.8.NN from the user-agent, not from here.
-        versionName = "1.4"
+        versionName = "1.5"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
